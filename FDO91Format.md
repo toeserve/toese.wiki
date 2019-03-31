@@ -1,1 +1,0 @@
-This page contains a brief description of mainly the binary format of FDO91.
