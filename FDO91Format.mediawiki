@@ -21,9 +21,9 @@ An FDO91 stream consists of a stream of atoms. The atom begins with a header byt
 |}
 
 
-atom_type indicates the structure of the payload following the header. The value is normally a protocol_id. Obviously, the type can 8 values and the type can be one of 32. 2^3=8, 2^5=32.
+atom_type indicates the structure of the payload following the header. The atom_val is normally a protocol_id. Obviously, the atom_type can 8 values and the atom_val can be one of 32. 2^3=8, 2^5=32.
 
-The protocol_id is a family of different atom_ids. 
+The protocol_id contains  a family of different atom_ids. 
 
 ==Atom Types==
 
