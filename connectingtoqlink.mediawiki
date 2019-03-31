@@ -1,4 +1,4 @@
-Connecting to qlink can be a rather complex process. To do this, of course you need the QuantumLink.d64 disk image. You also on Linux distros need to download the c64 system roms yourself and place them under your ~/.vice directory and your /usr/lib/vice directory should do the trick.
+Connecting to qlink can be a rather complex process. To do this, of course you need the QuantumLink.d64 disk image. You also on Linux distros need to download the c64 system roms yourself and place them under your ~/.vice directory and your /usr/lib/vice directory should do the trick. Note, the collection of ROMS are in directories like C64, they should be at the directory level of /usr/lib/vice. 
 
 The below are some sample configurations and the command you can use to help with matters.
 
