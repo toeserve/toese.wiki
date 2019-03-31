@@ -36,3 +36,27 @@ Command to start:
 x64 -config qlink-vice-config QuantumLink.d64
 </code>
 `
+
+===other info===
+[[http://q-link.net/|JazMaz Qlink page]]
+[[http://orrtech.us/qlink/|OrrTech Qlink Instructions]]
+
+[[https://1200baud.wordpress.com/q-link-reloaded/|1200 baud Instructions]]
+
+From the above:
+
+
+VICE SIDE SOFTWARE:
+Software required:Quantumlink.d64
+Load this disk into VICE, and use the following settings:
+Modem:Other command driven modems
+Speed:1200 Baud
+Dial: Automatic
+Phone: Tone
+Number: +5551212  Note: – & + are switched in vice.
+ 
+HOW TO CONNECT:
+Qlink software will display:
+Type commands to modem, then
+press F1 when connection is made.
+Press F1 and enjoy!
