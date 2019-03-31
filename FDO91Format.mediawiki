@@ -192,7 +192,7 @@ The extended type uses bits out of the atom value field: bits 0-1 for an extensi
 
 These two bits are left shifted so the are in bit positions 1-2, this byte is then added onto the atom_id and the protocol_type. the result of the bit shifting is the byte will have a value of either 0, 32, 64 or 96. The adding of this integer onto the atom id and protocol id  results in these id's being extended allowing them to express higher values. 
 
- This has the effect of increasing the available protocol_id and atom_id space
+This has the effect of increasing the available protocol_id and atom_id space
 
 extension field value = value to add to protocol_id or atom_id:
 00 = 0
