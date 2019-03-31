@@ -1,6 +1,6 @@
 This page contains a brief description of mainly the binary format of FDO91.
 
-An FDO91 stream consists of an atom. The atom begins with a header byte.
+An FDO91 stream consists of a stream of atoms. The atom begins with a header byte.
 
 ==Header==
 {| class="wikitable"
