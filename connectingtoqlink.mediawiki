@@ -45,7 +45,7 @@ x64 -config qlink-vice-config QuantumLink.d64
 [https://1200baud.wordpress.com/q-link-reloaded/  1200 baud Instructions]
 
 From the above:
-
+<pre>
 
 VICE SIDE SOFTWARE:
 Software required:Quantumlink.d64
@@ -61,3 +61,4 @@ Qlink software will display:
 Type commands to modem, then
 press F1 when connection is made.
 Press F1 and enjoy!
+</pre>
