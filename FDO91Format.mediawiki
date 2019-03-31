@@ -1,8 +1,11 @@
 This page contains a brief description of mainly the binary format of FDO91.
 
+An FDO91 stream consists of an atom. The atom begins with a header byte.
+
+==Header==
 {| class="wikitable"
 |-
-!colspan="8"|Bits
+|colspan="8"|Header Bits
 |-
 |1
 |2
@@ -12,4 +15,68 @@ This page contains a brief description of mainly the binary format of FDO91.
 |6
 |7
 |8
+|-
+|colspan="3"|atom_type
+|colspan="5"|atom_val
+|}
+
+
+atom_type indicates the structure of the payload following the header. The value is normally a protocol_id. Obviously, the type can 8 values and the type can be one of 32. 2^3=8, 2^5=32.
+
+The protocol_id is a family of different atom_ids. 
+
+==Atom Types==
+
+===Types Table===
+The types are: 
+
+{| class="wikitable"
+|-
+|0
+|no_comp
+|-
+|1
+|length_comp
+|-
+|2
+|data_comp
+|-
+|3
+|atom_noarg_comp
+|-
+|4
+|atom_comp
+|-
+|5
+|zero_comp
+|-
+|6
+|one_comp
+|-
+|7
+|extended
+|}
+
+
+===atom_id===
+
+This is usually one byte and thus has 256 values and indicates the atom's type within the atoms protocol_id family.
+
+==Types Descriptions==
+
+===no_comp===
+
+{| class="wikitable"
+|-
+|colspan="5"|no_comp Bytes
+|-
+|0
+|1
+|2
+|3+arg_length
+|-
+|atom header
+|atom_id
+|arg_length
+|payload
 |}
