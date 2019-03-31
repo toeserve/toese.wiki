@@ -186,7 +186,7 @@ arg=0;
 
 ===extended type===
 
-The extended type contains contains an extension to an atom. The extension type atom becomes before the atom that it affects. It looks like there is just one extension type prefix before an atom if any. 
+The extended type contains contains an extension to an atom. The extension type atom becomes before the atom that it affects. It looks like there can be zero or more extension type prefix before an atom if any, they would be contigious . 
 
 The extended type uses bits out of the atom value field: bits 0-1 for an extension to the protocol_type and the bits 2-3 are added onto the atom_id. bit 4 of the 5 bits in the value field is unused. 
 
@@ -231,3 +231,7 @@ These two bits are left shifted so the are in bit positions 1-2, this byte is th
 |colspan="2"|extension
 |colspan="5"|00000
 |}
+
+==FDO Streams==
+
+FDO Streams appears to be a feature above the level of the binary encoding, a stream is begun with uni_start_stream(stream_id),  and ended with the uni_end_stream(stream_id) atoms. The atoms between these two atoms would belong to the stream with stream_id. 
