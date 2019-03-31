@@ -174,3 +174,51 @@ This one uses the same protocol_id as the last atom in the atom stream. This use
 protocol_id=last_protocol_id
 arg_length=1
 arg=0
+
+===extended type===
+
+The extended type contains contains an extension to an atom. 
+
+The extended type uses bits out of the atom value field: bits 0-1 for an extension to the protocol_type and the bits 2-3 are added onto the atom_id. bit 4 of the 5 bits in the value field is unused. 
+
+These two bits are left shifted so the are in bit positions 1-2, this byte is then added onto the atom_id and the protocol_type. the result of the bit shifting is the byte will have a value of either 0, 32, 64 or 96. The adding of this integer onto the atom id and protocol id  results in these id's being extended allowing them to express higher values. 
+
+{| class="wikitable"
+|-
+|colspan="8"|Header Bits
+|-
+|1
+|2
+|3
+|4
+|5
+|6
+|7
+|8
+|-
+|colspan="3"|atom_type
+|colspan="5"|atom_val
+|-
+|colspan="3"|atom_type
+|colspan="2"|protocol_id extension
+|colspan="2"|atom_id extension
+|colspan="1"|unused
+|}
+
+{| class="wikitable"
+|-
+|colspan="8"|Final protocol_id  and atom_id extension, Bits after left shifting
+|-
+|1
+|2
+|3
+|4
+|5
+|6
+|7
+|8
+|-
+|colspan="1"|0
+|colspan="2"|extension
+|colspan="5"|00000
+|}
