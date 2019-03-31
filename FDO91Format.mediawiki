@@ -68,7 +68,7 @@ This is usually one byte and thus has 256 values and indicates the atom's type w
 
 {| class="wikitable"
 |-
-|colspan="5"|no_comp Bytes
+|colspan="4"|no_comp Bytes
 |-
 |0
 |1
@@ -78,23 +78,23 @@ This is usually one byte and thus has 256 values and indicates the atom's type w
 |atom header
 |atom_id
 |arg_length
-|payload
+|arg_payload
 |}
 
 ===length_comp===
 
-This one uses the same atom_header data structure in byte 1 to also contain the atom_id in the value field and the arg_length in the type field.
+This one uses the same atom_header data structure in byte 0 also in byte 1 to also contain the atom_id in the value field and the arg_length in the type field.
 {| class="wikitable"
 |-
-|colspan="4"|length_comp Bytes
+|colspan="3"|length_comp Bytes
 |-
 |0
 |1
 |2+arg_length
 |-
 |atom header
-|atom_header -> arg_length=atom_header[atom_type] atom_id=atom_header[atom_val] 
-|payload
+|atom_header -> arg_length=atom_header[atom_type]; atom_id=atom_header[atom_val]; 
+|arg_payload
 |}
 
 ===data_comp===
@@ -102,13 +102,13 @@ This one uses the same atom_header data structure in byte 1 to also contain the 
 This one uses the same atom_header data structure in byte 1 to also contain the atom_id in the value field and the arg payload in the type field.
 {| class="wikitable"
 |-
-|colspan="4"|data_comp Bytes
+|colspan="2"|data_comp Bytes
 |-
 |0
 |1
 |-
 |atom header
-|atom_header -> arg_payload=atom_header[atom_type] atom_id=atom_header[atom_val] 
+|atom_header -> arg_payload=atom_header[atom_type]; atom_id=atom_header[atom_val]; 
 |}
 
 ===atom_noarg_comp===
@@ -116,11 +116,11 @@ This one uses the same atom_header data structure in byte 1 to also contain the 
 This one uses the same protocol_id as the last atom in the atom stream. This uses the atom headers val field for the atom_id. This one has no argument payload.
 {| class="wikitable"
 |-
-|colspan="4"|atom_noarg_comp Bytes
+|colspan="1"|atom_noarg_comp Bytes
 |-
 |0
 |-
-|atom_header -> atom_id=atom_header[atom_val] 
+|atom_header -> atom_id=atom_header[atom_val]; 
 |}
 
 protocol_id=last_protocol_id
@@ -132,13 +132,15 @@ arg_length=0
 This one uses the same protocol_id as the last atom in the atom stream. This uses the atom headers val field for the atom_id. This one has an byte for argument payload length. 
 {| class="wikitable"
 |-
-|colspan="4"|atom_comp Bytes
+|colspan="3"|atom_comp Bytes
 |-
 |0
 |1
+|2+arg_length
 |-
 |atom_header -> atom_id=atom_header[atom_val] 
 |arg_length
+|arg_payload
 |}
 
 protocol_id=last_protocol_id
