@@ -38,10 +38,11 @@ x64 -config qlink-vice-config QuantumLink.d64
 `
 
 ===other info===
-[[http://q-link.net/|JazMaz Qlink page]]
-[[http://orrtech.us/qlink/|OrrTech Qlink Instructions]]
+[http://q-link.net/  JazMaz Qlink page]
 
-[[https://1200baud.wordpress.com/q-link-reloaded/|1200 baud Instructions]]
+[http://orrtech.us/qlink/  OrrTech Qlink Instructions]
+
+[https://1200baud.wordpress.com/q-link-reloaded/  1200 baud Instructions]
 
 From the above:
 
