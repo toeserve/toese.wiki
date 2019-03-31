@@ -1,0 +1,34 @@
+Connecting to qlink can be a rather complex process. To do this, of course you need the QuantumLink.d64 disk image. You also on Linux distros need to download the c64 system roms yourself and place them under your ~/.vice directory and your /usr/lib/vice directory should do the trick.
+
+The below are some sample configurations and the command you can use to help with matters.
+
+qlink-vice-config
+
+<pre>
+[C64]
+WindowTopHint=29
+WindowBotHint=26
+Window0Width=768
+Window0Height=599
+Window0Xpos=538
+Window0Ypos=44
+SoundDeviceName="pulse"
+Sound=0
+SoundBufferSize=100
+VirtualDevices=0
+VICIIVideoCache=1
+VICIIHwScale=0
+SidEngine=1
+SidModel=1
+RsDevice4="|nc localhost 5190"
+RsUserEnable=1
+RsUserBaud=1200
+RsUserDev=3
+Acia1Base=56832
+Directory=/usr/lib/vice/C64:$HOME/.vice/C64:/usr/bin/C64:$HOME/qlinkclient/vicefiles/C64/
+</pre>
+Command to start:
+<code>
+x64 -config qlink-vice-config QuantumLink.d64
+</code>
+`
