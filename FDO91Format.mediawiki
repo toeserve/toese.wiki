@@ -80,3 +80,97 @@ This is usually one byte and thus has 256 values and indicates the atom's type w
 |arg_length
 |payload
 |}
+
+===length_comp===
+
+This one uses the same atom_header data structure in byte 1 to also contain the atom_id in the value field and the arg_length in the type field.
+{| class="wikitable"
+|-
+|colspan="4"|length_comp Bytes
+|-
+|0
+|1
+|2+arg_length
+|-
+|atom header
+|atom_header -> arg_length=atom_header[atom_type] atom_id=atom_header[atom_val] 
+|payload
+|}
+
+===data_comp===
+
+This one uses the same atom_header data structure in byte 1 to also contain the atom_id in the value field and the arg payload in the type field.
+{| class="wikitable"
+|-
+|colspan="4"|data_comp Bytes
+|-
+|0
+|1
+|-
+|atom header
+|atom_header -> arg_payload=atom_header[atom_type] atom_id=atom_header[atom_val] 
+|}
+
+===atom_noarg_comp===
+
+This one uses the same protocol_id as the last atom in the atom stream. This uses the atom headers val field for the atom_id. This one has no argument payload.
+{| class="wikitable"
+|-
+|colspan="4"|atom_noarg_comp Bytes
+|-
+|0
+|-
+|atom_header -> atom_id=atom_header[atom_val] 
+|}
+
+protocol_id=last_protocol_id
+arg=None
+arg_length=0
+
+===atom_comp===
+
+This one uses the same protocol_id as the last atom in the atom stream. This uses the atom headers val field for the atom_id. This one has an byte for argument payload length. 
+{| class="wikitable"
+|-
+|colspan="4"|atom_comp Bytes
+|-
+|0
+|1
+|-
+|atom_header -> atom_id=atom_header[atom_val] 
+|arg_length
+|}
+
+protocol_id=last_protocol_id
+arg=data[2]+arg_length
+
+===zero_comp===
+
+This one uses the same protocol_id as the last atom in the atom stream. This uses the atom headers val field for the atom_id. This is a boolean type with a fixed value of 0. 
+{| class="wikitable"
+|-
+|colspan="1"|zero_comp Bytes
+|-
+|0
+|-
+|atom_header -> atom_id=atom_header[atom_val] 
+|}
+
+protocol_id=last_protocol_id
+arg_length=1
+arg=0;
+===one_comp===
+
+This one uses the same protocol_id as the last atom in the atom stream. This uses the atom headers val field for the atom_id. This is a boolean type and has a fixed value of 1;
+{| class="wikitable"
+|-
+|colspan="1"|one_comp Bytes
+|-
+|0
+|-
+|atom_header -> atom_id=atom_header[atom_val] 
+|}
+
+protocol_id=last_protocol_id
+arg_length=1
+arg=0
