@@ -1,8 +1,11 @@
 Connecting to qlink can be a rather complex process. To do this, of course you need the QuantumLink.d64 disk image. You also on Linux distros need to download the c64 system roms yourself and place them under your ~/.vice directory and your /usr/lib/vice directory should do the trick. Note, the collection of ROMS are in directories like C64, they should be at the directory level of /usr/lib/vice. 
 
-The c64 roms are located in the official VICE tarball from the VICE webpage under the data directory. 
+[https://sourceforge.net/projects/vice-emu/ SourceForge VICE Downloads]
 
-In the below, you can replace localhost with address of q-link server you want to connect to.
+
+The c64 roms are located in the official SOURCE VICE tarball from the VICE webpage under the data directory. 
+
+In the below, you can replace localhost with address of q-link server you want to connect to. The link to Jazmaz's server is below.
 
 The below are some sample configurations and the command you can use to help with matters.
 
