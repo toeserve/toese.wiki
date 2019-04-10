@@ -380,11 +380,11 @@ The FDO91 binary encoding for the 16-14610 0x10, 0x39, 0x01 for the above exampl
 
 Any help with the format of this is greatly appreciated. 
 
-== Additional ==
+=== Additional ===
 
 The arguments for some FDO91 atoms are said to be run-length compressed. Any help with the particulars of this are appreciated. 
 
-=== FDO and AMP files ===
+== FDO and AMP files ==
 
 Many of the AOL compiler and development tools generate files in the .fdo and .amp formats. .amp files contain a collection of FDO forms it seems. FDO files contain FDO code.
 
