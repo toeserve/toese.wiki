@@ -95,6 +95,24 @@ This one uses the same atom_header data structure in byte 0 also in byte 1 to al
 |atom header
 |atom_header -> arg_length=atom_header[atom_type]; atom_id=atom_header[atom_val]; 
 |arg_payload
+|-
+|
+|{| class="wikitable"
+|-
+|0
+|1
+|2
+|3
+|4
+|5
+|6
+|7
+|-
+|colspan="3"|arg_length
+|colspan="5"|atom_id
+|}
+
+|
 |}
 
 ===data_comp===
@@ -109,6 +127,23 @@ This one uses the same atom_header data structure in byte 1 to also contain the 
 |-
 |atom header
 |atom_header -> arg_payload=atom_header[atom_type]; atom_id=atom_header[atom_val]; 
+|-
+|
+| {| class="wikitable"
+|-
+|0
+|1
+|2
+|3
+|4
+|5
+|6
+|7
+|-
+|colspan="3"|arg_payload
+|colspan="5"|atom_id
+|}
+
 |}
 
 ===atom_noarg_comp===
@@ -120,7 +155,25 @@ This one uses the same protocol_id as the last atom in the atom stream. This use
 |-
 |0
 |-
-|atom_header -> atom_id=atom_header[atom_val]; 
+|atom_header -> atom_id=atom_header[atom_val];
+
+|-
+|
+ {| class="wikitable"
+|-
+|0
+|1
+|2
+|3
+|4
+|5
+|6
+|7
+|-
+|colspan="3"|atom_type
+|colspan="5"|atom_id
+|}
+
 |}
 
 protocol_id=last_protocol_id;
@@ -143,6 +196,25 @@ This one uses the same protocol_id as the last atom in the atom stream. This use
 |atom_header -> atom_id=atom_header[atom_val] 
 |arg_length
 |arg_payload
+|-
+|
+{| class="wikitable"
+|-
+|0
+|1
+|2
+|3
+|4
+|5
+|6
+|7
+|-
+|colspan="3"|atom_type
+|colspan="5"|atom_val
+|}
+|
+|
+
 |}
 
 protocol_id=last_protocol_id;
@@ -159,6 +231,24 @@ This one uses the same protocol_id as the last atom in the atom stream. This use
 |0
 |-
 |atom_header -> atom_id=atom_header[atom_val] 
+|-
+|
+{| class="wikitable"
+|-
+|0
+|1
+|2
+|3
+|4
+|5
+|6
+|7
+|-
+|colspan="3"|atom_type
+|colspan="5"|atom_id
+|}
+
+
 |}
 
 protocol_id=last_protocol_id;
@@ -176,13 +266,30 @@ This one uses the same protocol_id as the last atom in the atom stream. This use
 |0
 |-
 |atom_header -> atom_id=atom_header[atom_val] 
+|-
+|
+{| class="wikitable"
+|-
+|0
+|1
+|2
+|3
+|4
+|5
+|6
+|7
+|-
+|colspan="3"|atom_type
+|colspan="5"|atom_id
+|}
+
 |}
 
 protocol_id=last_protocol_id;
 
 arg_length=1;
 
-arg=0;
+arg=1;
 
 ===extended type===
 
@@ -246,3 +353,27 @@ extension field value = value to add to protocol_id or atom_id:
 ==FDO Streams==
 
 FDO Streams appears to be a feature above the level of the binary encoding, a stream is begun with uni_start_stream(stream_id),  and ended with the uni_end_stream(stream_id) atoms. The atoms between these two atoms would belong to the stream with stream_id. 
+
+==FDO Payloads (arguments)==
+
+We are still trying to work out the format of many of the arguments. Some FDO atoms can have multiple arguments.  This is textually represented as atom_name<4, "String"> . In some cases, the first argument is an 8-bit integer, immediately followed by the string, with no other framing or formatting to demarcate them. 
+
+Each atom seems to have a different format, probably with some taking 8 bit integers, 16 bit integers, 32 bit integers, etc, and also including strings. 
+
+If you have any information on the format of argument payloads, we welcome any information on them you can provide. 
+
+=== man_start_object ===
+
+man_start_object <ind_group, "Hello World">
+(1,0) protocol ID 1, type 0
+The argument payload has two arguments. The first is an 8-bit byte integer , the second is a variable length string for the remainder of the payload. ind_group is an example argument, this is a mnemonic symbol for a certain value defined in the FDO91 format. 
+
+== sm_send_token_arg ==
+
+sm_send_token_arg <"U1", 16-14610>
+
+This begins with the two byte U1 string. The 16 part is encoded as a single byte 16. The following is two more bytes, however the format of this has yet to be determined. 
+
+The FDO91 binary encoding 0x10, 0x39, 0x01 for the above example.16, 57 and 1 in decimal. 
+
+Any help with the format of this is greatly appreciated. 
