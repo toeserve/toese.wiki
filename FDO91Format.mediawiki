@@ -210,7 +210,7 @@ This one uses the same protocol_id as the last atom in the atom stream. This use
 |7
 |-
 |colspan="3"|atom_type
-|colspan="5"|atom_val
+|colspan="5"|atom_id
 |}
 |
 |
