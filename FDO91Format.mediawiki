@@ -363,15 +363,17 @@ Each atom seems to have a different format, probably with some taking 8 bit inte
 If you have any information on the format of argument payloads, we welcome any information on them you can provide. 
 
 === man_start_object ===
-
+<pre>
 man_start_object <ind_group, "Hello World">
+</pre>
 (1,0) protocol ID 1, type 0
+
 The argument payload has two arguments. The first is an 8-bit byte integer , the second is a variable length string for the remainder of the payload. ind_group is an example argument, this is a mnemonic symbol for a certain value defined in the FDO91 format. 
 
 == sm_send_token_arg ==
-
+<pre>
 sm_send_token_arg <"U1", 16-14610>
-
+</pre>
 This begins with the two byte U1 string. The 16 part is encoded as a single byte 16. The following is two more bytes, however the format of this has yet to be determined. 
 
 The FDO91 binary encoding 0x10, 0x39, 0x01 for the above example.16, 57 and 1 in decimal. 
