@@ -386,7 +386,7 @@ The arguments for some FDO91 atoms are said to be run-length compressed. Any hel
 
 == FDO and AMP files ==
 
-Many of the AOL compiler and development tools generate files in the .fdo and .amp formats. .amp files contain a collection of FDO forms it seems. FDO files contain FDO code.
+Many of the AOL compiler and development tools generate files in the .fdo and .amp formats. .amp files contain a collection of FDO forms it seems. FDO files contain binary encoded FDO code.
 
 We believe many of these files MAY be compressed, but we are not sure. Any help with their format is appreciated. 
 
