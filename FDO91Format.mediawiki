@@ -378,6 +378,12 @@ This begins with the two byte U1 string. The 16 part is encoded as a single byte
 
 The FDO91 binary encoding for the 16-14610 0x10, 0x39, 0x01 for the above example.16, 57 and 1 in decimal. 
 
+
+The 16-14610 is called a GID. GID's are said to have a combined form which can be calculated with (part1*65536)+part2, where part1 is the part before the dash and part2 is the part after. Some sources suggest both parts are encoded as 16 bit values (4 bytes) but it appears some have 3 byte total encoding.
+
+The above would be calculated to (16*65536)+14610=
+1063186
+
 Any help with the format of this is greatly appreciated. 
 
 === Additional ===
