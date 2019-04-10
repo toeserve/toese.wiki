@@ -384,6 +384,10 @@ The 16-14610 is called a GID. GID's are said to have a combined form which can b
 The above would be calculated to (16*65536)+14610=
 1063186
 
+There are said to be 3 part GIDs, like 40-40-40. 
+
+The formula for calculating these are W=(B1*256 + B2)*65536 + W2, where B1-B2-W1. These are said to be encoded with the first number in the textual representation being 1 byte, the second being 1 byte, and the third being 2 bytes, in sequence. It is said that when W2 goes over 65535 in value, W2 will return to 0 and B2 will be incremented by 1. Like, 0-0-65536 would be illegal, instead it would be 0-1-0. iF B2 were to go over 255, then the result would be B1 being incremented and B1 going to 0 The maximum values of B1 and B1 are said to be 255 and maximum of W2 to be 65565. 
+
 Any help with the format of this is greatly appreciated. 
 
 === Additional ===
