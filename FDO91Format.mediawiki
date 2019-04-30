@@ -3,6 +3,60 @@ This page contains a brief description of mainly the binary format of FDO91.
 An FDO91 stream consists of a stream of atoms. The atom begins with a header byte.
 
 We are trying to get a complete description of the FDO91 binary format and any compressed forms. If you have any information on this, you can provide it here: [https://sourceforge.net/p/toese/discussion/general/thread/1028760bd0/]
+
+==High level Stuff==
+
+Atoms are the name of a "command" that FDO91 uses. Atoms have various fields or arguments as they are called. Atoms are often sort of like a function or subroutine and the arguments are the input that is provided to the subroutine. 
+
+The textual representation of FDO91 is of form
+<pre>
+atom_name <argument>
+</pre>
+
+This can include a mnemonic such as 
+<pre>
+man_start_object <ind_group> 
+</pre>
+where ind_group is replaced by another value during compilation. It can also include literals such as 
+<pre>
+command_name <"an argument">
+</pre> 
+
+or 
+
+<pre>
+command_name <12>
+</pre>
+
+Multiple argument atoms are possible, such as 
+<pre>
+man_start_object <ind_group, "Some text">
+</pre>
+
+These atoms are included in a script, such as
+<pre>
+command_name<"string1">
+command_name<"string2">
+command_name<"string3">
+</pre>
+
+This script is then compiled into a binary form of FDO91 before it is transmitted over the wire.
+
+Atoms are identified by both protocol_id and an atom_id. Each atom has an atom_id, and atoms belong to a protocol_id. A protocol is a family of atoms that often related. There are about 32 protocol_id's but possibly more, there can be hundreds of atom_ids in a protocol.
+
+During compilation, the mnenomic name of the atom such as man_start_object is converted into a protocol_id and atom_id which is what is used in the binary encoding. In the text format, with for instance the command man_start_object, man actually is the mnemonic for the protocol_id of the protocol family and start_object is the atom within the family. 
+
+=== Other sources of info===
+
+There are several existing implementations of FDO. Quantum Link Reloaded:
+
+Peng/PengFork: [https://github.com/chfoo/penggy-mirror]
+
+Chfoo's [https://github.com/chfoo/notaol/]. This contains a list of the numerical representations of protocol ids
+and atom ids:  [https://github.com/chfoo/notaol/blob/master/notaol/fdo/atomdef.py]
+
+Quantum Link Reloaded: 
+[https://github.com/frandallfarmer/qlink]
 ==Header==
 {| class="wikitable"
 |-
