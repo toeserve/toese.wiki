@@ -57,6 +57,7 @@ and atom ids:  [https://github.com/chfoo/notaol/blob/master/notaol/fdo/atomdef.p
 
 Quantum Link Reloaded: 
 [https://github.com/frandallfarmer/qlink]
+
 ==Header==
 {| class="wikitable"
 |-
@@ -75,8 +76,9 @@ Quantum Link Reloaded:
 |colspan="5"|atom_val
 |}
 
+The header and its fields carries information on the length of the additional payloads which follows header fields as well as the atom protocol id and the atom id within the protocol family. So an FDO91 message has a header with various fields and then a data payload. The data payload can carry multiple arguments as well, but they are not described in the header. 
 
-atom_type indicates the structure of the payload following the header. The atom_val is normally a protocol_id. Obviously, the atom_type can 8 values and the atom_val can be one of 32. 2^3=8, 2^5=32.
+atom_type indicates the structure of the additional header fields that follow it. The atom_val is normally a protocol_id. Obviously, the atom_type can 8 values and the atom_val can be one of 32. 2^3=8, 2^5=32.
 
 The protocol_id contains  a family of different atom_ids. 
 
