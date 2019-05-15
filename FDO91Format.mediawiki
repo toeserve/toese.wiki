@@ -4,6 +4,7 @@ An FDO91 stream consists of a stream of atoms. The atom begins with a header byt
 
 We are trying to get a complete description of the FDO91 binary format and any compressed forms. If you have any information on this, you can provide it here: [https://sourceforge.net/p/toese/discussion/general/thread/1028760bd0/]
 
+The purpose of this document is to allow open source developers to make an open source server implementation of FDO for hobbyist, nostalgic and historical preservation. 
 ==High level Stuff==
 
 Atoms are the name of a "command" that FDO91 uses. Atoms have various fields or arguments as they are called. Atoms are often sort of like a function or subroutine and the arguments are the input that is provided to the subroutine. 
