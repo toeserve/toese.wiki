@@ -459,3 +459,7 @@ Many of the AOL compiler and development tools generate files in the .fdo and .a
 We believe many of these files MAY be compressed, but we are not sure. Any help with their format is appreciated. 
 
 We believe FDO sent over the network is not compressed but is binary encoded. 
+
+== Notices ==
+
+"AOL, America Online and AIM are registered trademarks of AOL and/or its affiliates. Other names may be trademarks of their respective owners."
